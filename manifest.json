@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "AI Page Summarizer",
+  "description": "Extracts article content, summarizes it with an AI proxy, and can highlight key points on the page.",
+  "version": "1.0.0",
+  "action": {
+    "default_title": "Summarize this page",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "contentScript.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ]
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Page Summarizer</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI Page Summarizer</p>
+          <h1 id="pageTitle">Current page</h1>
+        </div>
+        <button id="settingsToggle" class="icon-button" type="button" aria-label="Settings" title="Settings">⚙</button>
+      </header>
+
+      <section id="settingsPanel" class="settings" hidden>
+        <label for="proxyUrl">AI proxy URL</label>
+        <div class="setting-row">
+          <input id="proxyUrl" type="url" spellcheck="false" placeholder="http://localhost:8787/summarize">
+          <button id="saveSettings" type="button">Save</button>
+        </div>
+        <p class="hint">The extension sends page text to this proxy. Keep API keys in the proxy environment, not in extension files.</p>
+      </section>
+
+      <section class="controls" aria-label="Summary controls">
+        <button id="summarizeButton" class="primary" type="button">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="summarizeText">Summarize Page</span>
+        </button>
+        <button id="clearButton" type="button">Clear</button>
+      </section>
+
+      <section class="meta-grid" aria-label="Page statistics">
+        <div>
+          <span class="label">Reading time</span>
+          <strong id="readingTime">--</strong>
+        </div>
+        <div>
+          <span class="label">Words</span>
+          <strong id="wordCount">--</strong>
+        </div>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <section id="summaryPanel" class="summary" hidden>
+        <div class="summary-head">
+          <h2>Summary</h2>
+          <div class="summary-actions">
+            <button id="copyButton" type="button">Copy</button>
+            <button id="highlightButton" type="button">Highlight</button>
+          </div>
+        </div>
+
+        <div class="summary-block">
+          <h3>Bullet Summary</h3>
+          <ul id="bulletList"></ul>
+        </div>
+
+        <div class="summary-block">
+          <h3>Key Insights</h3>
+          <ul id="insightList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
